@@ -1,0 +1,208 @@
+package org.stellardev.anticheat.check;
+
+import java.lang.reflect.Constructor;
+import java.util.ArrayList;
+import java.util.List;
+import org.stellardev.anticheat.check.impl.aimassist.AimAssistA;
+import org.stellardev.anticheat.check.impl.aimassist.AimAssistA2;
+import org.stellardev.anticheat.check.impl.aimassist.AimAssistB;
+import org.stellardev.anticheat.check.impl.aimassist.AimAssistC;
+import org.stellardev.anticheat.check.impl.aimassist.AimAssistC2;
+import org.stellardev.anticheat.check.impl.aimassist.AimAssistD;
+import org.stellardev.anticheat.check.impl.aimassist.AimAssistE;
+import org.stellardev.anticheat.check.impl.aimassist.AimAssistE2;
+import org.stellardev.anticheat.check.impl.aimassist.AimAssistF;
+import org.stellardev.anticheat.check.impl.aimassist.AimAssistG;
+import org.stellardev.anticheat.check.impl.aimassist.AimAssistH;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerA;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerA2;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerA3;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerB;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerB2;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerB3;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerC;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerCPSLimit;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerD;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerE;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerF;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerG;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerH;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerI;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerJ;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerK;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerL;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerM;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerN;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerO;
+import org.stellardev.anticheat.check.impl.autoclicker.AutoClickerO2;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsA;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsB;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsC;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsD;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsD2;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsD3;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsE;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsF;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsG;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsH;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsH2;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsI;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsI2;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsI3;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsI4;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsJ;
+import org.stellardev.anticheat.check.impl.badpackets.BadPacketsK;
+import org.stellardev.anticheat.check.impl.cheststealer.ChestStealerA;
+import org.stellardev.anticheat.check.impl.cheststealer.ChestStealerA2;
+import org.stellardev.anticheat.check.impl.cheststealer.ChestStealerB;
+import org.stellardev.anticheat.check.impl.cheststealer.ChestStealerC;
+import org.stellardev.anticheat.check.impl.cheststealer.ChestStealerD;
+import org.stellardev.anticheat.check.impl.cheststealer.ChestStealerE;
+import org.stellardev.anticheat.check.impl.cheststealer.ChestStealerF;
+import org.stellardev.anticheat.check.impl.fastbreak.FastBreakA;
+import org.stellardev.anticheat.check.impl.fly.FlyA;
+import org.stellardev.anticheat.check.impl.fly.FlyB;
+import org.stellardev.anticheat.check.impl.fly.FlyC;
+import org.stellardev.anticheat.check.impl.fly.FlyD;
+import org.stellardev.anticheat.check.impl.jesus.JesusA;
+import org.stellardev.anticheat.check.impl.killaura.KillAuraA;
+import org.stellardev.anticheat.check.impl.killaura.KillAuraB;
+import org.stellardev.anticheat.check.impl.killaura.KillAuraB2;
+import org.stellardev.anticheat.check.impl.killaura.KillAuraC;
+import org.stellardev.anticheat.check.impl.killaura.KillAuraD;
+import org.stellardev.anticheat.check.impl.killaura.KillAuraE;
+import org.stellardev.anticheat.check.impl.killaura.KillAuraF;
+import org.stellardev.anticheat.check.impl.killaura.KillAuraG;
+import org.stellardev.anticheat.check.impl.reach.ReachA;
+import org.stellardev.anticheat.check.impl.reach.ReachB;
+import org.stellardev.anticheat.check.impl.reach.ReachD;
+import org.stellardev.anticheat.check.impl.scaffold.ScaffoldA;
+import org.stellardev.anticheat.check.impl.scaffold.ScaffoldB;
+import org.stellardev.anticheat.check.impl.scaffold.ScaffoldC;
+import org.stellardev.anticheat.check.impl.scaffold.ScaffoldD;
+import org.stellardev.anticheat.check.impl.scaffold.ScaffoldE;
+import org.stellardev.anticheat.check.impl.scaffold.ScaffoldF;
+import org.stellardev.anticheat.check.impl.scaffold.ScaffoldF2;
+import org.stellardev.anticheat.check.impl.speed.SpeedA;
+import org.stellardev.anticheat.check.impl.speed.SpeedB;
+import org.stellardev.anticheat.check.impl.speed.SpeedC;
+import org.stellardev.anticheat.check.impl.timer.TimerA;
+import org.stellardev.anticheat.check.impl.velocity.VelocityA;
+import org.stellardev.anticheat.check.impl.velocity.VelocityB;
+import org.stellardev.anticheat.check.impl.wtap.WTapA;
+import org.stellardev.anticheat.check.impl.wtap.WTapB;
+import org.stellardev.anticheat.data.PlayerData;
+
+public class CheckManager {
+    public static final List<Constructor<? extends Check<?>>> CHECK_CONSTRUCTORS = new ArrayList<>();
+    private final List<Check<?>> registeredChecks = new ArrayList<>();
+    private final List<Class<? extends Check<?>>> checkClasses = new ArrayList<>();
+    private final CheckHolder globalCheckHolder = new CheckHolder(null);
+
+    public List<Check<?>> getRegisteredChecks() {
+        return this.registeredChecks;
+    }
+
+    public List<Class<? extends Check<?>>> getCheckClasses() {
+        return this.checkClasses;
+    }
+
+    public CheckHolder getGlobalCheckHolder() {
+        return this.globalCheckHolder;
+    }
+
+    static {
+        try {
+            CHECK_CONSTRUCTORS.add(AimAssistA.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AimAssistA2.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AimAssistB.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AimAssistC.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AimAssistC2.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AimAssistD.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AimAssistE.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AimAssistE2.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AimAssistF.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AimAssistG.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AimAssistH.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerA.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerA2.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerA3.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerB.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerB2.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerB3.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerC.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerD.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerE.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerF.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerG.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerH.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerI.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerJ.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerK.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerL.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerM.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerN.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerO.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerO2.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(AutoClickerCPSLimit.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsA.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsB.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsC.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsD.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsD2.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsD3.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsE.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsF.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsG.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsH.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsH2.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsI.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsI2.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsI3.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsI4.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsJ.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(BadPacketsK.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ChestStealerA.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ChestStealerA2.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ChestStealerB.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ChestStealerC.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ChestStealerD.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ChestStealerE.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ChestStealerF.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(FastBreakA.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(FlyA.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(FlyB.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(FlyC.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(FlyD.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(JesusA.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(KillAuraA.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(KillAuraB.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(KillAuraB2.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(KillAuraC.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(KillAuraD.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(KillAuraE.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(KillAuraF.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(KillAuraG.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ReachD.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ReachA.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ReachB.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ScaffoldA.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ScaffoldB.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ScaffoldC.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ScaffoldD.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ScaffoldE.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ScaffoldF.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(ScaffoldF2.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(SpeedA.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(SpeedB.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(SpeedC.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(TimerA.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(VelocityA.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(VelocityB.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(WTapA.class.getConstructor(PlayerData.class));
+            CHECK_CONSTRUCTORS.add(WTapB.class.getConstructor(PlayerData.class));
+        } catch (NoSuchMethodException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}

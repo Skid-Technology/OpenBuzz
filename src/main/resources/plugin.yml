@@ -1,0 +1,6 @@
+name: Buzz
+description: An hybrid anti-cheat from 2020
+authors: [Lucky, Simon, Stellar]
+version: 1.0.8
+main: org.stellardev.anticheat.AntiCheat
+depend: [ProtocolLib]
